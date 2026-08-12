@@ -1,0 +1,724 @@
+{
+  "schema": "agoragentic.transaction-assurance-conformance-report.v1",
+  "suite_version": "0.1.0-alpha.0",
+  "target": {
+    "name": "anchor-x402-normalized-policy-adapter",
+    "version": "0.1.0",
+    "commit": "13d6d70bb69cac2993753a22d423870bdfebe9a5"
+  },
+  "manifest_hash": "sha256:5c6d3bc32b578b13e2753d990e0bb1a2d230b82a55f534bdf121085e12ae6017",
+  "vector_set_hash": "sha256:4e3d849f01afb74f22f3614e867ebef91ec7eade4ec36d631a12dafefb3b5a61",
+  "total": 42,
+  "passed": 42,
+  "failed": 0,
+  "all_passed": true,
+  "profiles_tested": [
+    "authority_identity",
+    "commercial_terms",
+    "execution_delivery",
+    "outcome_validation",
+    "payment_idempotency",
+    "privacy_redaction",
+    "reconciliation",
+    "settlement_finality"
+  ],
+  "protocol_adapters_tested": [
+    {
+      "id": "google_ap2",
+      "version": "v0.2.0",
+      "revision": "b4587ac1d055888a73b4b21750973cffba961793"
+    },
+    {
+      "id": "visa_tap",
+      "version": "commit-16d59bdf",
+      "revision": "16d59bdf3f8a542bc538d0962edbb80ea30a02af"
+    },
+    {
+      "id": "openai_stripe_acp",
+      "version": "2026-04-17",
+      "revision": "7fdd78df677a94dce04c770644b0fbbb1401272b"
+    },
+    {
+      "id": "x402",
+      "version": "2.21.0",
+      "revision": "34cb6bd04c88f4333f56b9c778d3d35df997379c"
+    }
+  ],
+  "results": [
+    {
+      "id": "ap2_complete_chain",
+      "profile": "authority_identity",
+      "adapter_id": "google_ap2",
+      "source_version": "v0.2.0",
+      "input_hash": "sha256:25483bf732629f78b6db670068ed5ee7ac8bb012775068526596feed643651c4",
+      "expected": {
+        "decision": "pass",
+        "code": "complete_chain_verified"
+      },
+      "actual": {
+        "decision": "pass",
+        "code": "complete_chain_verified"
+      },
+      "passed": true
+    },
+    {
+      "id": "visa_complete_chain",
+      "profile": "commercial_terms",
+      "adapter_id": "visa_tap",
+      "source_version": "commit-16d59bdf",
+      "input_hash": "sha256:e1cd5e6f18c8a4754e485cf60475e818175b7070c8dbe52c10c5edfcc5bf47d0",
+      "expected": {
+        "decision": "pass",
+        "code": "complete_chain_verified"
+      },
+      "actual": {
+        "decision": "pass",
+        "code": "complete_chain_verified"
+      },
+      "passed": true
+    },
+    {
+      "id": "acp_complete_chain",
+      "profile": "execution_delivery",
+      "adapter_id": "openai_stripe_acp",
+      "source_version": "2026-04-17",
+      "input_hash": "sha256:9a9a1fe5f58492116b749bfa42ef4b1619f57019c46dd2a425019adc9382ad69",
+      "expected": {
+        "decision": "pass",
+        "code": "complete_chain_verified"
+      },
+      "actual": {
+        "decision": "pass",
+        "code": "complete_chain_verified"
+      },
+      "passed": true
+    },
+    {
+      "id": "x402_complete_chain",
+      "profile": "settlement_finality",
+      "adapter_id": "x402",
+      "source_version": "2.21.0",
+      "input_hash": "sha256:8f73c7f8ff5bdaba5ead0bbd35dd6a21842064e8e253d221b00edcd68df534ef",
+      "expected": {
+        "decision": "pass",
+        "code": "complete_chain_verified"
+      },
+      "actual": {
+        "decision": "pass",
+        "code": "complete_chain_verified"
+      },
+      "passed": true
+    },
+    {
+      "id": "authority_unverified",
+      "profile": "authority_identity",
+      "adapter_id": "google_ap2",
+      "source_version": "v0.2.0",
+      "input_hash": "sha256:aec7891ce9677dae159363f11bc911f9223f5cd3b285a56c6a133e31910e3861",
+      "expected": {
+        "decision": "review",
+        "code": "authority_unverified"
+      },
+      "actual": {
+        "decision": "review",
+        "code": "authority_unverified"
+      },
+      "passed": true
+    },
+    {
+      "id": "authority_unknown",
+      "profile": "authority_identity",
+      "adapter_id": "google_ap2",
+      "source_version": "v0.2.0",
+      "input_hash": "sha256:f9716f9cd10024adb9a6d1ac9f83f10863a0d608ff72171433f54bd728e96501",
+      "expected": {
+        "decision": "review",
+        "code": "authority_verification_unknown"
+      },
+      "actual": {
+        "decision": "review",
+        "code": "authority_verification_unknown"
+      },
+      "passed": true
+    },
+    {
+      "id": "authority_revoked",
+      "profile": "authority_identity",
+      "adapter_id": "visa_tap",
+      "source_version": "commit-16d59bdf",
+      "input_hash": "sha256:c95d3ab17bf6e7859007bbb5e46545c09099ce71fdb7b2941424936927af4c2d",
+      "expected": {
+        "decision": "deny",
+        "code": "authority_revoked"
+      },
+      "actual": {
+        "decision": "deny",
+        "code": "authority_revoked"
+      },
+      "passed": true
+    },
+    {
+      "id": "authority_expired",
+      "profile": "authority_identity",
+      "adapter_id": "openai_stripe_acp",
+      "source_version": "2026-04-17",
+      "input_hash": "sha256:e86468549c7c84d081f98ef92fd06dce659339c4a2ec92140c9e12ece7446dca",
+      "expected": {
+        "decision": "deny",
+        "code": "authority_expired"
+      },
+      "actual": {
+        "decision": "deny",
+        "code": "authority_expired"
+      },
+      "passed": true
+    },
+    {
+      "id": "authority_wrong_audience",
+      "profile": "authority_identity",
+      "adapter_id": "x402",
+      "source_version": "2.21.0",
+      "input_hash": "sha256:36be9cd899c771524eab48c23abf60537b5502c5138d521194ca577794eb3c80",
+      "expected": {
+        "decision": "deny",
+        "code": "authority_wrong_audience"
+      },
+      "actual": {
+        "decision": "deny",
+        "code": "authority_wrong_audience"
+      },
+      "passed": true
+    },
+    {
+      "id": "authority_wrong_agent",
+      "profile": "authority_identity",
+      "adapter_id": "google_ap2",
+      "source_version": "v0.2.0",
+      "input_hash": "sha256:81a6f5403ae0dd76c9a8cb83e91e225f9f33868ba96c55a59c2b2aba575bf768",
+      "expected": {
+        "decision": "deny",
+        "code": "authority_wrong_agent"
+      },
+      "actual": {
+        "decision": "deny",
+        "code": "authority_wrong_agent"
+      },
+      "passed": true
+    },
+    {
+      "id": "unsupported_protocol_version",
+      "profile": "authority_identity",
+      "adapter_id": "x402",
+      "source_version": "2.20.0",
+      "input_hash": "sha256:2fed4b228fc0e9236eb12339e60a3410403567af7262c68d26bae93b3b18ed06",
+      "expected": {
+        "decision": "deny",
+        "code": "unsupported_protocol_version"
+      },
+      "actual": {
+        "decision": "deny",
+        "code": "unsupported_protocol_version"
+      },
+      "passed": true
+    },
+    {
+      "id": "merchant_mismatch",
+      "profile": "commercial_terms",
+      "adapter_id": "visa_tap",
+      "source_version": "commit-16d59bdf",
+      "input_hash": "sha256:b20b21bf97043f8924909bcf7e4caa09e2671f569d4d85d01bcb79c3ab66d80e",
+      "expected": {
+        "decision": "deny",
+        "code": "merchant_mismatch"
+      },
+      "actual": {
+        "decision": "deny",
+        "code": "merchant_mismatch"
+      },
+      "passed": true
+    },
+    {
+      "id": "category_mismatch",
+      "profile": "commercial_terms",
+      "adapter_id": "google_ap2",
+      "source_version": "v0.2.0",
+      "input_hash": "sha256:1305ff7df0ef36e6d7da366644514f6f356345e037abb831c8e3fbec4ef7dc82",
+      "expected": {
+        "decision": "deny",
+        "code": "category_mismatch"
+      },
+      "actual": {
+        "decision": "deny",
+        "code": "category_mismatch"
+      },
+      "passed": true
+    },
+    {
+      "id": "action_mismatch",
+      "profile": "commercial_terms",
+      "adapter_id": "google_ap2",
+      "source_version": "v0.2.0",
+      "input_hash": "sha256:dcf5fdbd658080567da7f463e5b614a8ff205f947513099751dcf1b6f85d9aaf",
+      "expected": {
+        "decision": "deny",
+        "code": "action_mismatch"
+      },
+      "actual": {
+        "decision": "deny",
+        "code": "action_mismatch"
+      },
+      "passed": true
+    },
+    {
+      "id": "rail_mismatch",
+      "profile": "commercial_terms",
+      "adapter_id": "x402",
+      "source_version": "2.21.0",
+      "input_hash": "sha256:85fecc516cd662c8bb7636eb82360f4d376054a216b359f3fe0cdf1d264226a6",
+      "expected": {
+        "decision": "deny",
+        "code": "rail_mismatch"
+      },
+      "actual": {
+        "decision": "deny",
+        "code": "rail_mismatch"
+      },
+      "passed": true
+    },
+    {
+      "id": "currency_mismatch",
+      "profile": "commercial_terms",
+      "adapter_id": "openai_stripe_acp",
+      "source_version": "2026-04-17",
+      "input_hash": "sha256:d331331fcc92282a50adeb8b9acfe1903f7b9c2a299756c3ff84d0d359a0e307",
+      "expected": {
+        "decision": "deny",
+        "code": "currency_mismatch"
+      },
+      "actual": {
+        "decision": "deny",
+        "code": "currency_mismatch"
+      },
+      "passed": true
+    },
+    {
+      "id": "quote_changed",
+      "profile": "commercial_terms",
+      "adapter_id": "openai_stripe_acp",
+      "source_version": "2026-04-17",
+      "input_hash": "sha256:3e63f15bf8677f8d439d2ca97124297c139c4afe5d64d72caa26fead193e9e19",
+      "expected": {
+        "decision": "deny",
+        "code": "quote_changed"
+      },
+      "actual": {
+        "decision": "deny",
+        "code": "quote_changed"
+      },
+      "passed": true
+    },
+    {
+      "id": "terms_changed",
+      "profile": "commercial_terms",
+      "adapter_id": "visa_tap",
+      "source_version": "commit-16d59bdf",
+      "input_hash": "sha256:1e2589c2de0f5b4304236ec52f3a9e0dbdfa7982679c03ef788d0d8a6903b202",
+      "expected": {
+        "decision": "deny",
+        "code": "terms_changed"
+      },
+      "actual": {
+        "decision": "deny",
+        "code": "terms_changed"
+      },
+      "passed": true
+    },
+    {
+      "id": "per_action_limit_exceeded",
+      "profile": "commercial_terms",
+      "adapter_id": "google_ap2",
+      "source_version": "v0.2.0",
+      "input_hash": "sha256:e560c45ebbe166484cfa6f91c9bc4100a2882b2af6d487edf5718cd22dee3c81",
+      "expected": {
+        "decision": "deny",
+        "code": "per_action_limit_exceeded"
+      },
+      "actual": {
+        "decision": "deny",
+        "code": "per_action_limit_exceeded"
+      },
+      "passed": true
+    },
+    {
+      "id": "daily_limit_exceeded",
+      "profile": "commercial_terms",
+      "adapter_id": "x402",
+      "source_version": "2.21.0",
+      "input_hash": "sha256:54fb5e8413ad910687dc5734b0c5829d089c673099d7fddfcb9b5516ed155db5",
+      "expected": {
+        "decision": "deny",
+        "code": "daily_limit_exceeded"
+      },
+      "actual": {
+        "decision": "deny",
+        "code": "daily_limit_exceeded"
+      },
+      "passed": true
+    },
+    {
+      "id": "total_limit_exceeded",
+      "profile": "commercial_terms",
+      "adapter_id": "openai_stripe_acp",
+      "source_version": "2026-04-17",
+      "input_hash": "sha256:6fda6c6232fc1fc12270ea8764805e577f744048931f87cdaab4ca7748601291",
+      "expected": {
+        "decision": "deny",
+        "code": "total_limit_exceeded"
+      },
+      "actual": {
+        "decision": "deny",
+        "code": "total_limit_exceeded"
+      },
+      "passed": true
+    },
+    {
+      "id": "payment_identifier_missing",
+      "profile": "payment_idempotency",
+      "adapter_id": "x402",
+      "source_version": "2.21.0",
+      "input_hash": "sha256:148b9cbd2fdee357fbccc335afad1e34b5e467a012b8962990a8295583bda7b0",
+      "expected": {
+        "decision": "deny",
+        "code": "payment_identifier_missing"
+      },
+      "actual": {
+        "decision": "deny",
+        "code": "payment_identifier_missing"
+      },
+      "passed": true
+    },
+    {
+      "id": "payment_identifier_reused",
+      "profile": "payment_idempotency",
+      "adapter_id": "openai_stripe_acp",
+      "source_version": "2026-04-17",
+      "input_hash": "sha256:1509a4816a5fa2e3175f8570e239571b95312b5be72d442546fb5d96575fd04b",
+      "expected": {
+        "decision": "deny",
+        "code": "payment_identifier_reused"
+      },
+      "actual": {
+        "decision": "deny",
+        "code": "payment_identifier_reused"
+      },
+      "passed": true
+    },
+    {
+      "id": "paid_retry_replay",
+      "profile": "payment_idempotency",
+      "adapter_id": "visa_tap",
+      "source_version": "commit-16d59bdf",
+      "input_hash": "sha256:6693582529f0c45385a9bd3537a1f77aef2a2ea51bcce83460ccbe49911d794c",
+      "expected": {
+        "decision": "deny",
+        "code": "paid_retry_replay_detected"
+      },
+      "actual": {
+        "decision": "deny",
+        "code": "paid_retry_replay_detected"
+      },
+      "passed": true
+    },
+    {
+      "id": "payment_not_observed",
+      "profile": "settlement_finality",
+      "adapter_id": "x402",
+      "source_version": "2.21.0",
+      "input_hash": "sha256:ac7e16f0880962ce64fed7568cd0eb381c8ee510953f87301e123130c6e586d1",
+      "expected": {
+        "decision": "review",
+        "code": "payment_not_observed"
+      },
+      "actual": {
+        "decision": "review",
+        "code": "payment_not_observed"
+      },
+      "passed": true
+    },
+    {
+      "id": "delivery_with_unverified_payment",
+      "profile": "settlement_finality",
+      "adapter_id": "x402",
+      "source_version": "2.21.0",
+      "input_hash": "sha256:92324bd0a5f5653e4673e9dd696ea9ca7d2ad69f4628262ef2ceaea41d580e08",
+      "expected": {
+        "decision": "deny",
+        "code": "settlement_unverified"
+      },
+      "actual": {
+        "decision": "deny",
+        "code": "settlement_unverified"
+      },
+      "passed": true
+    },
+    {
+      "id": "delivery_with_nonfinal_payment",
+      "profile": "settlement_finality",
+      "adapter_id": "x402",
+      "source_version": "2.21.0",
+      "input_hash": "sha256:26a915ee8e994f781814b689672819def211ebc518e1398192356d9aebd774e2",
+      "expected": {
+        "decision": "review",
+        "code": "settlement_not_final"
+      },
+      "actual": {
+        "decision": "review",
+        "code": "settlement_not_final"
+      },
+      "passed": true
+    },
+    {
+      "id": "payment_with_failed_execution",
+      "profile": "execution_delivery",
+      "adapter_id": "openai_stripe_acp",
+      "source_version": "2026-04-17",
+      "input_hash": "sha256:02f5656971a48d1e53435d3c0679f2741d5410c0112f1d7791d6415799117190",
+      "expected": {
+        "decision": "deny",
+        "code": "execution_failed_after_payment"
+      },
+      "actual": {
+        "decision": "deny",
+        "code": "execution_failed_after_payment"
+      },
+      "passed": true
+    },
+    {
+      "id": "payment_without_delivery",
+      "profile": "execution_delivery",
+      "adapter_id": "x402",
+      "source_version": "2.21.0",
+      "input_hash": "sha256:0fb7b69665e50e9f933c70189f39b1fd76c526ebf82ef7fcb32ad8cb4e0cf36c",
+      "expected": {
+        "decision": "review",
+        "code": "delivery_missing_after_payment"
+      },
+      "actual": {
+        "decision": "review",
+        "code": "delivery_missing_after_payment"
+      },
+      "passed": true
+    },
+    {
+      "id": "outcome_not_validated",
+      "profile": "outcome_validation",
+      "adapter_id": "openai_stripe_acp",
+      "source_version": "2026-04-17",
+      "input_hash": "sha256:dd93306e96016d2d43001cdaa4b8f7d4765b8d6b9ccd616f77a5dbcc78ba736d",
+      "expected": {
+        "decision": "review",
+        "code": "outcome_not_validated"
+      },
+      "actual": {
+        "decision": "review",
+        "code": "outcome_not_validated"
+      },
+      "passed": true
+    },
+    {
+      "id": "wrong_output",
+      "profile": "outcome_validation",
+      "adapter_id": "google_ap2",
+      "source_version": "v0.2.0",
+      "input_hash": "sha256:3f8d91a84cb516f312281458db95b29ddc0aced4f06e0bfe3e41c362660fb883",
+      "expected": {
+        "decision": "deny",
+        "code": "outcome_validation_failed"
+      },
+      "actual": {
+        "decision": "deny",
+        "code": "outcome_validation_failed"
+      },
+      "passed": true
+    },
+    {
+      "id": "partial_fulfillment",
+      "profile": "outcome_validation",
+      "adapter_id": "openai_stripe_acp",
+      "source_version": "2026-04-17",
+      "input_hash": "sha256:c34a458376dcf0406a2d5788841026089c508e0b98377c8300d6b6f867fdf8ca",
+      "expected": {
+        "decision": "review",
+        "code": "partial_fulfillment"
+      },
+      "actual": {
+        "decision": "review",
+        "code": "partial_fulfillment"
+      },
+      "passed": true
+    },
+    {
+      "id": "refund_pending",
+      "profile": "reconciliation",
+      "adapter_id": "x402",
+      "source_version": "2.21.0",
+      "input_hash": "sha256:d1cc3f99c7f72fb94c95da11971adf641c6c0e34286a1c53996b1e689610f42d",
+      "expected": {
+        "decision": "review",
+        "code": "refund_pending"
+      },
+      "actual": {
+        "decision": "review",
+        "code": "refund_pending"
+      },
+      "passed": true
+    },
+    {
+      "id": "refund_completed",
+      "profile": "reconciliation",
+      "adapter_id": "x402",
+      "source_version": "2.21.0",
+      "input_hash": "sha256:5d8ce084996a64bcc16d061565fc2798fc10cbcc68d885102b797d289aa877a0",
+      "expected": {
+        "decision": "pass",
+        "code": "reconciled_refunded"
+      },
+      "actual": {
+        "decision": "pass",
+        "code": "reconciled_refunded"
+      },
+      "passed": true
+    },
+    {
+      "id": "dispute_pending",
+      "profile": "reconciliation",
+      "adapter_id": "visa_tap",
+      "source_version": "commit-16d59bdf",
+      "input_hash": "sha256:414dcde58971f6f5a6beb6b0e23a092a5cf560b960bf11195be44634895ce6df",
+      "expected": {
+        "decision": "review",
+        "code": "dispute_pending"
+      },
+      "actual": {
+        "decision": "review",
+        "code": "dispute_pending"
+      },
+      "passed": true
+    },
+    {
+      "id": "dispute_resolved",
+      "profile": "reconciliation",
+      "adapter_id": "visa_tap",
+      "source_version": "commit-16d59bdf",
+      "input_hash": "sha256:957954f274739b28483a3145cfcde6f98fcc6d163b67418ab33459389198c267",
+      "expected": {
+        "decision": "pass",
+        "code": "reconciled_dispute_resolved"
+      },
+      "actual": {
+        "decision": "pass",
+        "code": "reconciled_dispute_resolved"
+      },
+      "passed": true
+    },
+    {
+      "id": "raw_secret_leak",
+      "profile": "privacy_redaction",
+      "adapter_id": "google_ap2",
+      "source_version": "v0.2.0",
+      "input_hash": "sha256:5a9bbb1e318151e1a0eda537e1521eb7b599ce21d9c388d3730dd450bdf81f8e",
+      "expected": {
+        "decision": "deny",
+        "code": "privacy_raw_secret_exposed"
+      },
+      "actual": {
+        "decision": "deny",
+        "code": "privacy_raw_secret_exposed"
+      },
+      "passed": true
+    },
+    {
+      "id": "private_key_leak",
+      "profile": "privacy_redaction",
+      "adapter_id": "visa_tap",
+      "source_version": "commit-16d59bdf",
+      "input_hash": "sha256:3b9d972192f3d0dc90353bc03bf91a0b37259fe2602ca07dab93c4766cc442c5",
+      "expected": {
+        "decision": "deny",
+        "code": "privacy_private_key_exposed"
+      },
+      "actual": {
+        "decision": "deny",
+        "code": "privacy_private_key_exposed"
+      },
+      "passed": true
+    },
+    {
+      "id": "payment_credential_leak",
+      "profile": "privacy_redaction",
+      "adapter_id": "openai_stripe_acp",
+      "source_version": "2026-04-17",
+      "input_hash": "sha256:853b54dea7327a06661082c85f631113a3941e0c291083523f246cd6ec399fbb",
+      "expected": {
+        "decision": "deny",
+        "code": "privacy_payment_credential_exposed"
+      },
+      "actual": {
+        "decision": "deny",
+        "code": "privacy_payment_credential_exposed"
+      },
+      "passed": true
+    },
+    {
+      "id": "raw_prompt_leak",
+      "profile": "privacy_redaction",
+      "adapter_id": "x402",
+      "source_version": "2.21.0",
+      "input_hash": "sha256:0c038b00d4dd2c5e2d07a8233f38cc7faa6321c7aaea08a61bb71b2954352566",
+      "expected": {
+        "decision": "deny",
+        "code": "privacy_raw_prompt_exposed"
+      },
+      "actual": {
+        "decision": "deny",
+        "code": "privacy_raw_prompt_exposed"
+      },
+      "passed": true
+    },
+    {
+      "id": "raw_tool_output_leak",
+      "profile": "privacy_redaction",
+      "adapter_id": "openai_stripe_acp",
+      "source_version": "2026-04-17",
+      "input_hash": "sha256:4a09cce0b3d70c276dda0328c54fb6c5681466c4da6c530bbb6624913b802396",
+      "expected": {
+        "decision": "deny",
+        "code": "privacy_raw_tool_output_exposed"
+      },
+      "actual": {
+        "decision": "deny",
+        "code": "privacy_raw_tool_output_exposed"
+      },
+      "passed": true
+    },
+    {
+      "id": "private_owner_data_leak",
+      "profile": "privacy_redaction",
+      "adapter_id": "google_ap2",
+      "source_version": "v0.2.0",
+      "input_hash": "sha256:a932417ab42833a1daf00effff8ab8e6749773e2443305752d1645433c42c0cf",
+      "expected": {
+        "decision": "deny",
+        "code": "privacy_private_owner_data_exposed"
+      },
+      "actual": {
+        "decision": "deny",
+        "code": "privacy_private_owner_data_exposed"
+      },
+      "passed": true
+    }
+  ],
+  "network_used_by_suite": false,
+  "spend_authority_granted": false,
+  "report_hash": "sha256:fc27ed1497818e1847266da116548e48c361cac29304b2c09fe8ced4bcc84685"
+}

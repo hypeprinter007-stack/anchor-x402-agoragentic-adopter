@@ -1,0 +1,18 @@
+{
+  "schema": "agoragentic.transaction-assurance.external-adopter-context.v1",
+  "suite_commit": "607b3dddbc441fe52554b8842b9065e60131ae3b",
+  "target_commit": "13d6d70bb69cac2993753a22d423870bdfebe9a5",
+  "target_name": "anchor-x402-normalized-policy-adapter",
+  "target_version": "0.1.0",
+  "operator_display_name": "anchor-x402",
+  "operator_origin": "https://anchor-x402.com",
+  "profile_hash": "sha256:352bcda07021dbbdf80e04f637171c1b706a71e842952457f25dd44c9a909d8b",
+  "runner_source_hash": "sha256:f992d8cc13eb7a14a8863554f8ea804e6f4b7f7d94b22c93065b08b1134ea48f",
+  "target_source_hash": "sha256:52ebfc71ac72ea98aff8929bae07a528d592d976443d879e00fcb82554703762",
+  "report_hash": "sha256:fc27ed1497818e1847266da116548e48c361cac29304b2c09fe8ced4bcc84685",
+  "receipt_hash": "sha256:2d6c57b9fef5c3303dad57343c4fed381e761eeb099035f1827858ecb6d29429",
+  "network_used_by_suite": false,
+  "spend_authority_granted": false,
+  "operator_review_required": true,
+  "claim_boundary": "A pass means only that the named target produced the expected bounded decisions for this suite version and profile. It is not certification, endorsement, legal compliance, fraud prevention, settlement proof, or universal production safety."
+}
